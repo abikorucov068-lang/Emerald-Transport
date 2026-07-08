@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  
+  --color-emerald-default: #0E8C5A;
+  --color-emerald-light: #F0F7F4;
+  --color-emerald-dark: #0B1F17;
+  --color-emerald-hover: #0B734A;
+  --color-dark-green: #0B1F17;
+  --color-mint-white: #F0F7F4;
+  --color-soft-gray: #F7FAF9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #F7FAF9;
+    color: #0B1F17;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: #0E8C5A;
+    color: white;
+  }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.marquee-track {
+  display: inline-flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(14, 140, 90, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(14, 140, 90, 0.18);
+  }
+}
+
+/* Сдвигаем фон-градиент вбок → буквы «переливаются» */
+@keyframes emeraldShimmer {
+  to { background-position: 200% center; }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Переливающийся изумрудный текст: градиент обрезается по форме букв */
+  .text-emerald-shimmer {
+    background-image: linear-gradient(
+      100deg,
+      #0B734A 0%,
+      #0E8C5A 22%,
+      #6EE7B7 50%,
+      #0E8C5A 78%,
+      #0B734A 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    /* Скорость задаётся переменной --shimmer-speed (по умолчанию 4s) */
+    animation: emeraldShimmer var(--shimmer-speed, 4s) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text-emerald-shimmer { animation: none; }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.7s ease-out both;
+  }
+
+  .animate-float-soft {
+    animation: floatSoft 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 3.2s ease-in-out infinite;
+  }
+
+  .beam {
+    background: linear-gradient(180deg, rgba(14, 140, 90, 0) 0%, rgba(14, 140, 90, 0.28) 45%, rgba(160, 230, 200, 0.55) 75%, rgba(14, 140, 90, 0) 100%);
+    filter: blur(2px);
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .carousel-3d {
+    perspective: 2000px;
+    perspective-origin: 50% 42%;
+    position: relative;
+    height: 460px;
+    user-select: none;
+  }
+
+  @media (max-width: 768px) {
+    .carousel-3d {
+      height: 340px;
+    }
+  }
+
+  .carousel-stage {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .card3d {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+    transition: transform .9s cubic-bezier(.22,1,.36,1), opacity .9s ease, filter .9s ease;
+    cursor: pointer;
+  }
+
+  .card3d .plate {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 8%, #FFFFFF 0%, #EEF5F1 55%, #DCEBE3 100%);
+    box-shadow: 0 46px 80px -34px rgba(11,31,23,0.6), 0 10px 24px -10px rgba(11,31,23,0.28);
+  }
+
+  .card3d .glass {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 42%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .card3d .floor-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: -30px;
+    width: 74%;
+    height: 46px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(11,31,23,0.55) 0%, rgba(11,31,23,0.22) 45%, rgba(11,31,23,0) 75%);
+    filter: blur(8px);
+    transition: opacity .9s ease;
+  }
+
+  .btn-fill {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn-fill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #0B1F17;
+    transform: translateY(101%);
+    transition: transform .5s cubic-bezier(.16,1,.3,1);
+    z-index: -1;
+  }
+
+  .btn-fill:hover::before {
+    transform: translateY(0);
+  }
+
+  .btn-fill-emerald::before {
+    background: #0E8C5A;
+  }
+
+  .magnetic {
+    position: relative;
+    will-change: transform;
+  }
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1px;
+    background: #0E8C5A;
+    transition: width .4s cubic-bezier(.16,1,.3,1);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+}

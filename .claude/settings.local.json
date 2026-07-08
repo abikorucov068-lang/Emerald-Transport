@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Command chromium-cli -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command npx -ErrorAction SilentlyContinue)",
+      "PowerShell(npm run dev)",
+      "PowerShell(npx --yes -p playwright node \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-user-Desktop-WebSite\\\\1c17095b-e489-40d7-b861-71a1077c5c71\\\\scratchpad\\\\screenshot.mjs\")",
+      "PowerShell(node \"_tmp_debug.mjs\")"
+    ]
+  }
+}

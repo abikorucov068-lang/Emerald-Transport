@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sitemap for Emerald Logistics.
+  Пока сайт — одна страница (SPA) с языковым переключателем на одном URL,
+  поэтому здесь один <url>. hreflang-альтернативы указывают на тот же адрес.
+  Когда появятся отдельные URL для языков/разделов — добавьте их сюда.
+  Домен: https://emeraldlogistics-az.com (подключается — при смене менять тут).
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://emeraldlogistics-az.com/</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://emeraldlogistics-az.com/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emeraldlogistics-az.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://emeraldlogistics-az.com/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emeraldlogistics-az.com/" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

@@ -1,0 +1,6 @@
+{
+  "name": "Emerald Logistics",
+  "description": "Logistics and freight services platform in Azerbaijan with shipment tracking, freight quotes, and a client portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
